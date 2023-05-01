@@ -11,6 +11,10 @@ In general it is recommended to run both the indexer and web application with `-
 If you run the Indexer via the `opengrok-indexer` script, keep in mind that by default it does not set Java heap size so it will use the default value.
 This **might not** be enough, especially for large projects such as [AOSP](https://en.wikipedia.org/wiki/AOSP) or when indexing lots of mid sized projects.
 
+### Temporary space
+
+Make sure to have enough space in temporary directory. Universal ctags create temporary files there during indexing and the bigger parallelism the more files need to be created. These files are sometimes hundreds of megabytes each.
+
 ### JVM heap size
 
 The usual JVM heap size for the indexer is 8 GB. The heap usage can be monitored, see https://github.com/oracle/opengrok/wiki/Monitoring#indexer
