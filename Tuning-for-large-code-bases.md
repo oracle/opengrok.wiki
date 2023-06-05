@@ -142,6 +142,25 @@ LimitRequestLine 65536
 LimitRequestFieldSize 65536
 ```
 
+and also bump the default limit of `responsefieldsize`:
+
+```
+LoadModule proxy_module libexec/mod_proxy.so
+LoadModule proxy_http_module libexec/mod_proxy_http.so
+
+
+<IfModule mod_proxy.c>
+    # The number of seconds Apache httpd waits for data sent by / to the backend.
+    # This should match the `interactiveCommandTimeout` setting in OpenGrok.
+    ProxyTimeout 600
+
+    ProxyPass /source/ http://localhost:8080/source/ responsefieldsize=16384
+    ProxyPass /source http://localhost:8080/source/ responsefieldsize=16384
+    ProxyPassReverse /source/ http://localhost:8080/source/
+    ProxyPassReverse /source http://localhost:8080/source/
+</IfModule>
+```
+
 #### Multi-project search speed tip
 
 If multi-project search is performed frequently, it might be good to warm
