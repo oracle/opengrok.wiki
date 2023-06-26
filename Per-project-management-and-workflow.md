@@ -70,11 +70,10 @@ Running the indexer for single project has several constraints:
 
 Thus, running the indexer for single project may look like this:
 ```
-curl -s -X GET http://localhost:8080/source/api/v1/configuration -o fresh_config.xml
-opengrok-indexer -a /opengrok/dist/lib/opengrok.jar -- \
+$ curl -s -X GET http://localhost:8080/source/api/v1/configuration -o fresh_config.xml
+$ opengrok-indexer -a /opengrok/dist/lib/opengrok.jar -- \
     -c /usr/local/bin/ctags \
     -U 'http://localhost:8080/source' \
-    -o /opengrok/etc/ctags.config \
     -R fresh_config.xml
     -H PROJECT_NAME \
     PROJECT_NAME
