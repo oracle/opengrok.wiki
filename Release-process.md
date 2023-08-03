@@ -47,3 +47,7 @@ The below steps are common for both pre-release and final release:
    Go to https://github.com/OpenGrok/OpenGrok/releases and edit the text
    of the release, e.g. adding list of issues fixed, whether complete reindex
    is necessary etc.
+
+1. If there was a change in RESTful API, make sure to update the Apiary.
+   Currently this has to be done by hand, because the hooks that performed automatic update
+   had to be removed because of internal policy.
