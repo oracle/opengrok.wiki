@@ -36,8 +36,6 @@ The below steps are common for both pre-release and final release:
 
    The release is OK, once above is fulfilled to our satisfaction.
 
-   The http://demo.opengrok.org can be used to test the UI as it is running the OpenGrok Docker image built from the latest sources.
-
 1. Trigger release creation
 
    `./dev/release INSERT_VERSION_HERE`
