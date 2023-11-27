@@ -14,7 +14,7 @@ If you have projects enabled, you can double click on project name either in the
 
 # Navigate window
 
-The navigate window displays the tags (definitions, ...) in given file if they were identified. Note that for historical versions of the file the Navigate window is empty unless the [web application was configured](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables) to run the Ctags program when generating the cross reference document on the fly.
+After clicking on the 'Navigate' link near the top of the page, the navigate window will display the tags (definitions, ...) in given file if they were identified. Note that for historical versions of the file the Navigate window is empty unless the [web application was configured](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables) to run the Ctags program when generating the cross reference document on the fly.
 
 [![Scopes](images/navigate-window.png)](images/navigate-window.png)
 
