@@ -125,7 +125,7 @@ Install the Python package into Python virtual environment. In shell, you can in
 $ cd tools
 $ python3 -m venv env
 $ . ./env/bin/activate
-$ pip install opengrok-tools.tar.gz
+$ python3 -m pip install opengrok-tools.tar.gz
 ```
 
 Then you can use [defined commands](https://github.com/oracle/opengrok/tree/master/opengrok-tools#content). You can of course run the plain java yourself, without these wrappers. The tools are mainly useful for [parallel repository synchronization and indexing](https://github.com/oracle/opengrok/wiki/Repository-synchronization) and also in case when managing multiple OpenGrok instances with diverse Java installations.
