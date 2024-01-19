@@ -2,6 +2,7 @@
 
 <!-- toc -->
 - [Include files](#include-files)
+- [Logging](#log-files)
 - [webapp parameters](#webapp-parameters)
   * [Changing webapp parameters](#changing-webapp-parameters)
   * [Changing webapp name](#changing-webapp-name)
@@ -17,6 +18,14 @@ The web app needs to be able to execute Source Code Management commands in order
 
 For the list of properties see
 https://github.com/oracle/opengrok/wiki/Indexer-configuration#java-system-properties
+
+# Logging
+
+In the webapp logging config (`logging.properties` file withing the application server configuration) you can set the log levels of related classes, e.g.:
+```
+org.opengrok.level = INFO
+opengrok.auth.level = INFO
+```
 
 # Include files
 
