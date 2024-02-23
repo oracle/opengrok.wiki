@@ -12,7 +12,7 @@ Docker based demo is on https://github.com/OpenGrok/opengrok-monitoring-docker
 
 # web application
 
-`/metrics/prometheus` serves metrics in the Prometheus format. If the web application is running on `https://foo.bar/source/` then the URL for the metrics will be `https://foo.bar/source/metrics/prometheus`
+`/metrics/prometheus` serves metrics in the Prometheus format. If the web application is running on `https://example.com/source/` then the URL for the metrics will be `https://example.com/source/metrics/prometheus`
 
 Insert this snippet into `/etc/prometheus/prometheus.yml`:
 ```yml
