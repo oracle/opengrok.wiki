@@ -131,4 +131,4 @@ The Prometheus config snippet can look like this:
         labels: {'host': 'localhost'}
 ```
 
-The Grafana metric will be called `indexer_jvm_memory_used`.
+The Grafana metrics will be called `indexer_jvm_memory_used`, `indexer_cpu_usage`, `indexer_thread_states`.
