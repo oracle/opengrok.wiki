@@ -97,14 +97,24 @@ docker run --name=prom-statsd-exporter \
 The configuration in `/tmp/mapping.yml` can look like this:
 
 ```yml
+# Configure mappings for statsd Prometheus exporter.
+# This is used to expose metrics fromt the OpenGrok indexer.
+
 mappings:
-    # usage:
-    #   jvmMemoryUsed.area.nonheap.id.Compressed_Class_Space.statistic.value:XYZ
+  # usage:
+  #   jvmMemoryUsed.area.nonheap.id.Compressed_Class_Space.statistic.value:XYZ
   - match: "jvmMemoryUsed.area.*.id.*.statistic.value"
-    name: "jvmMemoryUsed"
+    name: "indexer_jvm_memory_used"
     labels:
         area: "$1"
         id: "$2"
+  - match: "processCpuUsage.statistic.value"
+    name: "indexer_cpu_usage"
+  # usage: jvmThreadsStates.state.waiting.statistic.value
+  - match: "jvmThreadsStates.state.*.statistic.value"
+    name: "indexer_thread_states"
+    labels:
+        state: "$1"
 ```
 
 This will map statsd metric names to native Prometheus metric names with tags.
