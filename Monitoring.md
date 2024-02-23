@@ -91,7 +91,7 @@ docker run --name=prom-statsd-exporter \
     prom/statsd-exporter \
         --statsd.mapping-config=/tmp/mapping.yml \
         --statsd.listen-udp=:8125 \
-        --web.listen-address=:9102
+        --web.listen-address=:9123
 ```
 
 The configuration in `/tmp/mapping.yml` can look like this:
