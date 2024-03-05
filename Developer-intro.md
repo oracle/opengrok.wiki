@@ -187,3 +187,31 @@ The checkstyle plugin enforces certain style.
 ## Wildcard imports
 
 If you are using IDEA you might want to suppress wildcard imports via `File > Settings > Editor > Java > General`. There set the count to some high number for both `Class count to use import with '*'` and `Names count to use static import with '*'` . Also see https://youtrack.jetbrains.com/issue/IDEA-124296
+
+# Behind proxy
+
+If you are in a network behind proxy, there are 2 places that need to be adjusted:
+  1. Maven config
+  2. environment variable (for Python tools)
+
+Assuming HTTP proxy from now on.
+
+For Maven, put something like this into your `~/.m2/settings.xml` file:
+```xml
+<settings>
+  <proxies>
+   <proxy>
+      <id>example-proxy</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>www-proxy.example.com</host>
+      <port>80</port>
+    </proxy>
+  </proxies>
+</settings>
+```
+
+For building Python tools, set the `https_proxy` environment variable, e.g. like this:
+```
+export https_proxy="http://www-proxy.example.com:80"
+```
