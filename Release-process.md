@@ -42,7 +42,7 @@ This process is made so that it avoids direct pushes to the `master` branch.
 
    This will create new local branch.
 
-   Submit new PR with the changes, wait for the PR to be merged into the `master` branch.
+   Submit new PR with the changes, wait for the PR to be merged (actually, it should be rebased) into the `master` branch.
 
 1. Create new release using either Github UI (choose create new tag) or the `gh` command line tool.
 
