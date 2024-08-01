@@ -16,9 +16,7 @@ final (i.e. non-prerelease) version is released:
   - No stoppers (meaning both Issues and Pull requests)
   - All bugs and enhancements must be evaluated (for final release also go through issues with given milestone and either fix them or retarget to next release by setting the new milestone)
 
-# Checklist for releasing OpenGrok:
-
-The below steps are common for both pre-release and final release:
+# Process for releasing OpenGrok:
 
 1. check that latest build passes tests, test code coverage is above given threshold
 
@@ -36,13 +34,17 @@ The below steps are common for both pre-release and final release:
 
    The release is OK, once above is fulfilled to our satisfaction.
 
-1. Trigger release creation
+1. Bump the version:
 
    `./dev/release INSERT_VERSION_HERE`
- 
-1. Wait for the build to finish and release created.
 
-   Go to https://github.com/OpenGrok/OpenGrok/releases and edit the text
+   Submit new PR with the changes, wait for the PR to be merged into the `master` branch.
+
+1. Create new release using either Github UI or the `gh` command line tool.
+
+   This will trigger new builds that will build the distribution tarball, Docker image, etc.
+
+1. Go to https://github.com/OpenGrok/OpenGrok/releases and edit the text
    of the release, e.g. adding list of issues fixed, whether complete reindex
    is necessary etc.
 
