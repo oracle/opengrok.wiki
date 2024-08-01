@@ -18,6 +18,8 @@ final (i.e. non-prerelease) version is released:
 
 # Process for releasing OpenGrok:
 
+This process is made so that it avoids direct pushes to the `master` branch.
+
 1. check that latest build passes tests, test code coverage is above given threshold
 
    If extra care is needed (significant changes since the last release, etc.), consider checking the following:
