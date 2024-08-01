@@ -42,6 +42,8 @@ final (i.e. non-prerelease) version is released:
 
 1. Create new release using either Github UI or the `gh` command line tool.
 
+   The release creation automatically adds new Git tag to the repository.
+
    This will trigger new builds that will build the distribution tarball, Docker image, etc.
 
 1. Go to https://github.com/OpenGrok/OpenGrok/releases and edit the text
