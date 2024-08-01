@@ -38,6 +38,8 @@ final (i.e. non-prerelease) version is released:
 
    `./dev/release.sh INSERT_VERSION_HERE`
 
+   This will create new local branch.
+
    Submit new PR with the changes, wait for the PR to be merged into the `master` branch.
 
 1. Create new release using either Github UI (choose create new tag) or the `gh` command line tool.
