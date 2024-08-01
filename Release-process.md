@@ -34,9 +34,9 @@ final (i.e. non-prerelease) version is released:
 
    The release is OK, once above is fulfilled to our satisfaction.
 
-1. Bump the version:
+1. Bump the version by running the [`release.sh`](https://github.com/oracle/opengrok/blob/master/dev/release.sh) script from the checked out OpenGrok repository:
 
-   `./dev/release INSERT_VERSION_HERE`
+   `./dev/release.sh INSERT_VERSION_HERE`
 
    Submit new PR with the changes, wait for the PR to be merged into the `master` branch.
 
