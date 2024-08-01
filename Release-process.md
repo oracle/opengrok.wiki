@@ -40,7 +40,7 @@ final (i.e. non-prerelease) version is released:
 
    Submit new PR with the changes, wait for the PR to be merged into the `master` branch.
 
-1. Create new release using either Github UI or the `gh` command line tool.
+1. Create new release using either Github UI (choose create new tag) or the `gh` command line tool.
 
    The release creation automatically adds new Git tag to the repository.
 
