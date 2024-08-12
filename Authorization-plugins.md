@@ -118,7 +118,7 @@ Each of the LDAP plugins performs a query to LDAP server to determine whether to
 
 ## LDAP setup
 
-All LDAP plugins can use distinct LDAP server configuration. The configuration is put info effect by using the `setup` property, for example  [readonly configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) file will look like this:
+All LDAP plugins can use distinct LDAP server configuration. The configuration is put info effect by using the `setup` property, for example [readonly configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration) file will look like this:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -130,7 +130,7 @@ All LDAP plugins can use distinct LDAP server configuration. The configuration i
         <void property="setup">
             <void method="put">
                 <string>configuration</string>
-                <string>/opengrok/auth/config/ldap-plugin-config-corp.xml</string>
+                <string>/opengrok/auth/config/ldap-plugin-config-corp.yml</string>
             </void>
         </void>
 
@@ -144,58 +144,23 @@ All LDAP plugins can use distinct LDAP server configuration. The configuration i
 </java>
 ```
 
-and here is an example of the `ldap-plugin-config-corp.xml` file (referenced above in the readonly configuration file):
+The LDAP server configuration is stored in separate file. It uses the YAML format.
+Here is an example of the `ldap-plugin-config-corp.yml` file (referenced above in the read-only configuration file):
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<java version="1.8.0_65" class="java.beans.XMLDecoder">
-        <object class="opengrok.auth.plugin.configuration.Configuration">
-                <void property="interval">
-                        <int>900000</int>
-                </void>
-                <void property="searchBase">
-                        <string>dc=foo,dc=com</string>
-                </void>
-                <void property="webHooks">
-                 <object class="opengrok.auth.plugin.util.WebHooks">
-                  <void property="fail">
-                   <object class="opengrok.auth.plugin.util.WebHook">
-                    <void property="URI">
-                     <string>http://localhost:8080/source/api/v1/messages</string>
-                    </void>
-                    <void property="content">                                                 
-                     <string>{ "tags": [ "main" ], "cssClass": "class", "text": "corporate LDAP failed", "duration": "PT10M" }</string>
-                    </void>
-                   </object>
-                  </void>
-                 </object>
-                </void>
-                <void property="countLimit">
-                 <int>10</int>
-                </void>
-                <void property="connectTimeout">
-                 <int>3000</int>
-                </void>
-                <void property="searchTimeout">
-                 <int>3000</int>
-                </void>
-                <void property="readTimeout">
-                 <int>1000</int>
-                </void>
-                <void property="servers">
-                        <void method="add">
-                                <object class="opengrok.auth.plugin.ldap.LdapServer">
-                                        <void property="name">
-                                                <string>ldap://ldap.foo.com</string>
-                                        </void>
-                                        <void property="connectTimeout">
-                                                <int>3000</int>
-                                        </void>
-                                </object>
-                        </void>
-                </void>
-        </object>
-</java>
+```yml
+servers:
+ - url: "ldap://foo.example.com"
+   connectTimeout: 5000
+ - url: "ldap://bar.example.com"
+interval: 900000
+searchBase: dc=example,dc=com
+webHooks:
+ fail:
+   uri: "http://localhost:8080/source/api/v1/messages"
+   content: '{ "tags": [ "main" ], "messageLevel": "error", "text": "LDAP failed", "duration": "PT1M" }'
+searchTimeout: 500
+connectTimeout: 5000
+countLimit: 100
 ```
 
 Here is the list of top-level properties:
