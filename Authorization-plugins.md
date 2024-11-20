@@ -238,6 +238,8 @@ Name | Description
 
 Performs a check of LDAP attribute against a whitelist. It relies on the `LdapUser` object to be present in the session because it uses the DN of the user to perform the lookup (to avoid unnecessary traversal of LDAP directory tree).
 
+The whitelist file contains entries (e.g. e-mail addresses) separated by newlines.
+
 ### Example configuration
 
 ```xml
