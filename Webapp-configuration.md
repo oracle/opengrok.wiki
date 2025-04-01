@@ -194,9 +194,9 @@ Tunable | Type | Meaning
 `userPage` | `String` | URL used to display links to user info in the Author column in the History view, e.g. `http://www.myserver.org/viewProfile.jspa?username="` . Can be also controlled with indexer `--userPage` option.
 `userPageSuffix` | `String` | Suffix for the `userPage` URL. Can be also controlled with indexer `--userPageSuffix` option.
 `bugPage` | `String` | URL used to display links to bugs detected with `bugPattern` in the Comments column in History view. This is also configurable on per project level.
-`bugPattern` | `String` | regular expression pattern to detect bug number that will be appended to `bugPage`. This is also configurable on per project level.
+`bugPattern` | `String` | regular expression pattern to detect bug number that will be appended to `bugPage`. This is also configurable on per project level. Has to contain one [group](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html#cg). The match of the first group will be used for the link.
 `reviewPage` | `String` | URL used to display link to architecture review cases in the Comments column in History view. This is also configurable on per project level.
-`reviewPattern` | `String` | regular expression pattern to extract architecture review case identification which will be appended to the URL in `reviewPage`. This is also configurable on per project level.
+`reviewPattern` | `String` | regular expression pattern to extract architecture review case identification which will be appended to the URL in `reviewPage`. This is also configurable on per project level. Has to contain one [group](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html#cg). The match of the first group will be used for the link.
 `pluginDirectory` | `String` | absolute path of [authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) plugin directory
 `allowLeadingWildcard` | `boolean` | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
 `authorizationWatchdogEnabled` | `boolean` | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
