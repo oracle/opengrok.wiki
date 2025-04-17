@@ -201,9 +201,16 @@ For Maven, put something like this into your `~/.m2/settings.xml` file:
 <settings>
   <proxies>
    <proxy>
-      <id>example-proxy</id>
+      <id>httpproxy</id>
       <active>true</active>
       <protocol>http</protocol>
+      <host>www-proxy.example.com</host>
+      <port>80</port>
+    </proxy>
+   <proxy>
+      <id>httpsproxy</id>
+      <active>true</active>
+      <protocol>https</protocol>
       <host>www-proxy.example.com</host>
       <port>80</port>
     </proxy>
