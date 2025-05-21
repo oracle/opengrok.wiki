@@ -21,6 +21,8 @@ The usually recommended JVM heap size for the indexer is 8 GB. The heap usage ca
 
 The heap size usage depends on the level of parallelism used by the indexer. Generally, the higher parallelism, the higher heap usage will be.
 
+To raise the heap size, use the `-Xmx` Java option (e.g. `-Xmx16g`), or `-J=-Xmx8g` when passing the option through the Python programs.
+
 Also, when history cache is created for a repository with large amount of changesets, this could consume the heap significantly. Because of this, the history for some repositories (Mercurial, Git) is handled in chunks to limit the memory requirements. The size of the chunks (i.e. the number of changesets to process in one go) can be tuned. The higher the chunks size, the higher memory usage will be however the indexer may finish quickly.
 
 See https://github.com/oracle/opengrok/wiki/Indexer-configuration#indexer-tunables for details.
