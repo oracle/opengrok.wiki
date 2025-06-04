@@ -95,6 +95,10 @@ Then restart Tomcat and then you can simply use remote debugging from your IDE, 
 
 For remote debugging in IDEA, go to the 'Run' menu, select 'Edit Configurations', add 'Remote JVM Debugging', choose the right port, select the `opengrok` module classpath, assign a name to the remote debugging target, hit 'Done'. Then from the 'Run' menu, choose "Debug 'whatever name was given to the remote target'".
 
+### Javascript
+
+In order to be able to debug JS code, the minification can be suppressed via the `debug` parameter in given request, e.g. `http://localhost:8080/source/xref/Lucene/NOTICE.txt?r=072978999ca83be8efc725440b28b79a49147944&debug=true`
+
 ## Profiling
 
 For profiling an indexing run, JWDP is not required for a local `ProcessAttach`. It is convenient though to pause the run until the profiler is attached.
