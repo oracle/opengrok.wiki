@@ -56,3 +56,4 @@ Property | Type | Meaning
 `reviewPattern` | `string` | similar to `bugPattern` but for code review links
 `username` | `string` | username to use for repository authentication. Common for all repositories of given project. Currently works for Subversion repositories only.
 `password` | `string` | password to use for repository authentication. Common for all repositories of given project. Currently works for Subversion repositories only.
+`tagsEnabled` | `boolean` | whether to tag history entries. If set to true, repository tags will be visible in history view for given project.
