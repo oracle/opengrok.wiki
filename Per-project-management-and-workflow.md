@@ -122,19 +122,22 @@ commands:
 - call:
     uri: http://localhost:8080/source/api/v1/messages
     method: POST
+    headers_file: /opengrok/etc/webapp_api_headers
     data:
       cssClass: info
       duration: PT1H
       tags: ['%PROJECT%']
       text: resync + reindex in progress
 - command:
-    args: [sudo, -u, wsmirror, /opengrok/dist/bin/opengrok-mirror, -c, /opengrok/etc/mirror-config.yml, -U, 'http://localhost:8080/source']
+    args: [sudo, -u, wsmirror, /opengrok/dist/bin/opengrok-mirror, -c, /opengrok/etc/mirror-config.yml, 
+           -H, '@/opengrok/etc/webapp_api_headers', -U, 'http://localhost:8080/source']
 - command: 
     args: [sudo, -u, webservd, /opengrok/dist/bin/opengrok-reindex-project, -J=-d64,
       '-J=-XX:-UseGCOverheadLimit', -J=-Xmx16g, -J=-server, --jar, /opengrok/dist/lib/opengrok.jar,
+      -H, '@/opengrok/etc/webapp_api_headers',
       -t, /opengrok/etc/logging.properties.template, -p, '%PROJ%', -d, /opengrok/log/%PROJECT%,
       -P, '%PROJECT%', -U, 'http://localhost:8080/source', --, --renamedHistory, 'on', -r, dirbased, -G, -m, '256', -c,
-      /usr/local/bin/ctags, -U, 'http://localhost:8080/source', -o, /opengrok/etc/ctags.config,
+      /usr/local/bin/ctags, -U, 'http://localhost:8080/source', -o, /opengrok/etc/ctags.config, --token, '@/opengrok/etc/webapp_api_token',
       -H, '%PROJECT%']
     env: {LC_ALL: en_US.UTF-8}
     limits: {RLIMIT_NOFILE: 1024}
@@ -142,6 +145,7 @@ commands:
     uri: 'http://localhost:8080/source/api/v1/messages?tag=%PROJECT%'
     method: DELETE
     data: ''
+    headers_file: /opengrok/etc/webapp_api_headers
 - command: [/scripts/check-indexer-logs.ksh]
 cleanup:
   - call:
@@ -150,9 +154,10 @@ cleanup:
       data: 'resync + reindex in progress'
       headers:
         'Content-type': 'text/plain'
+      headers_file: /opengrok/etc/webapp_api_headers
 ```
 
-**Note: the above `-U 'http://localhost:8080/source'` twice in `opengrok-reindex-project` arguments is not a typo. It must be specified twice - for the python and for the indexer.**
+**Note: the above `-U 'http://localhost:8080/source'` twice in `opengrok-reindex-project` arguments is not a typo. It must be specified twice - for the Python program and for the indexer.**
 
 The above `opengrok-sync` command will basically take all directories under `/ws-local` and for each it will run the sequence of commands specified in the `sync.conf` file. This will be done in parallel - on project level. The level of parallelism can be specified using the the `--workers` option (by default it will use as many workers as there are CPUs in the system).
 
@@ -202,7 +207,7 @@ Note that if the web application is listening on non-standard host or port (`loc
 
 ## HTTP headers
 
-In the configuration, each command that does an API call, can specify set of HTTP headers via dictionary in the 4th element of the list, e.g.:
+In the configuration, each command that does an API call, can specify set of HTTP headers via dictionary in the 4th element of the list and also to read headers from a file in the 5th element, e.g.:
 
 ```yml
 - call:
@@ -212,7 +217,16 @@ In the configuration, each command that does an API call, can specify set of HTT
     headers:
       'Content-type': 'text/plain'
       'Authorization': 'Bearer foobar'
+    headers_file: /opengrok/etc/webapp_api_headers
 ```
+
+The format of the file path specified in the `headers_file` is as follows: each header will be specified on a line with name of the header, colon with space and then the actual value, e.g.:
+```
+Content-type: text/plain
+Authorization: Bearer foobar
+```
+
+When both `headers` and `headers_file` are specified, their content is unified.
 
 Also, it is possible to specify common set of headers to be used for each RESTful API command with top level `headers` item:
 
