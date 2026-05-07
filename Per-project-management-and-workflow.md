@@ -234,6 +234,7 @@ Also, it is possible to specify common set of headers to be used for each RESTfu
 headers:
   'Authorization': 'Bearer foobar'
   'X-another-header': 'whoohooo'
+headers_file: /opengrok/etc/webapp_api_headers
 commands:
 - call:
     uri: http://192.160.0.1:8080/source/api/v1/messages
@@ -249,9 +250,9 @@ commands:
 ...
 ```
 
-What happens is that the headers from the `headers` top level configuration item are merged with the command specific headers. So, in the above example, the RESTful command will have the `Authorization`, `X-another-header`, `X-special-header`, `X-just-another-header` headers.
+What happens is that the headers from the `headers` and `headers_file` top level configuration items are merged with the command specific headers. So, in the above example, the RESTful command will have the `Authorization`, `X-another-header`, `X-special-header`, `X-just-another-header` headers any headers stored in the `/opengrok/etc/webapp_api_headers` file.
 
-Further, if `opengrok-sync` is run with the `-H` command line option (that can have multiple arguments, i.e. it is possible to specify multiple headers with it), these headers will be merged with the headers from the top level `headers` configuration item and the result will be merged with per command specific headers.
+Further, if `opengrok-sync` is run with the `-H` command line option (which can have multiple arguments, i.e. it is possible to specify multiple headers with it), these headers will be merged with the headers from the top level `headers` configuration item, then those from `headers_file` and the result will be merged with per command specific headers.
 
 ## Cleanup
 
