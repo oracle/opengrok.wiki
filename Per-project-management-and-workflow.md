@@ -147,7 +147,9 @@ cleanup:
   - call:
       uri: 'http://localhost:8080/source/api/v1/messages?tag=%PROJECT%'
       method: DELETE
-      data: ''
+      data: 'resync + reindex in progress'
+      headers:
+        'Content-type': 'text/plain'
 ```
 
 **Note: the above `-U 'http://localhost:8080/source'` twice in `opengrok-reindex-project` arguments is not a typo. It must be specified twice - for the python and for the indexer.**
