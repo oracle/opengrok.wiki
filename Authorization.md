@@ -7,7 +7,7 @@ In order to perform [authorization](https://en.wikipedia.org/wiki/Authorization)
 The OpenGrok authorization framework resembles the [PAM](https://en.wikipedia.org/wiki/Pluggable_authentication_module) framework, i.e. the configuration specifies a stack of authorization plugins where each plugin instance is paired with a flag saying how to interpret the decision of the plugin. The framework covers all aspects of the web application, i.e. both the web interfaces as well as the RESTful API endpoints.
 
 The general idea is that users are able to see/query the OpenGrok service but will only get the data they are authorized to view.
-This is meant to work only when projects are enabled.
+This is meant to work only when projects are enabled. With projects disabled, authentication = authorization.
 
 OpenGrok distribution contains set of various plugins that can be used for various scenarios. You can find the set of plugins in a single JAR file stored in `share/lib/plugins.jar` inside the OpenGrok distribution archive. If that is not enough, custom plugins can be implemented using the documented programmatic API. For details about the plugin implementation (handy when implementing custom plugin) see https://github.com/oracle/opengrok/wiki/Authorization-framework-internals
 
