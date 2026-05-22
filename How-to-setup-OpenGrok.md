@@ -170,7 +170,7 @@ This is where the web application will read the configuration from. The default 
 
 This configuration file is created by the indexer when using the `-W` option and the web application reads the file on startup - this is a way how to make the configuration persistent.
 
-That said, the webapp only allows most of the API requests with a authentication Bearer token so prepare for that and put the following into the `configuration.xml` file to bootstrap this process, so that the webapp can allow the requests from the indexer when run for the first time:
+The webapp only allows most of the API requests with a authentication Bearer token so prepare for that and put the following into the `configuration.xml` file to bootstrap this process, so that the webapp can allow the requests from the indexer when run for the first time:
 
 ```xml
 <java version="11.0.8" class="java.beans.XMLDecoder">
@@ -186,6 +186,8 @@ That said, the webapp only allows most of the API requests with a authentication
     </object>
 </java>
 ```
+
+Then copy `/opengrok/etc/configuration.xml` to `/opengrok/etc/read-only.xml` file.
 
 These attributes are [Webapp tunables](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
 Specifically the above sets the `allowInsecureTokens` tunable to allow the Bearer token to be passed over plaintext HTTP which is the common scenario where the indexer runs on the same machine and thus the localhost communication is safe using HTTP. For any other scenario, remove the tunable. See the [the general security guidance](https://github.com/oracle/opengrok/wiki/Security).
@@ -228,7 +230,7 @@ java \
     -c /usr/local/bin/ctags \
     -s /opengrok/src -d /opengrok/data -H -P -S -G \
     -U http://localhost:8080/source \
-    -R /opengrok/etc/configuration.xml \
+    -R /opengrok/etc/read-only.xml \
     -W /opengrok/etc/configuration.xml
 ```
 or using the `opengrok-indexer` wrapper like so:
@@ -239,7 +241,7 @@ opengrok-indexer \
     -c /usr/local/bin/ctags \
     -s /opengrok/src -d /opengrok/data -H -P -S -G \
     -U http://localhost:8080/source \
-    -R /opengrok/etc/configuration.xml \
+    -R /opengrok/etc/read-only.xml \
     -W /opengrok/etc/configuration.xml
 ```
 
