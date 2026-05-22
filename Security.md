@@ -10,4 +10,4 @@ Also see https://github.com/oracle/opengrok/wiki/Authorization
 
 # Reporting vulnerabilities
 
-If you find what you think is a security problem, report it via email to one of the core contributors.
+If you believe you have found a security vulnerability, please submit a report to secalert_us@oracle.com preferably with a proof of concept. Please refer to [Reporting Vulnerabilities](https://www.oracle.com/corporate/security-practices/assurance/vulnerability/reporting.html) for additional information including our public encryption key for secure email. We ask that you do not contact project contributors directly or through other channels about a report.
