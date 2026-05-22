@@ -187,8 +187,6 @@ That said, the webapp only allows most of the API requests with a authentication
 </java>
 ```
 
-Store the value of the token to the `/opengrok/etc/indexer-token` file. It will be needed by the indexer in order to make API requests to the webapp.
-
 These attributes are [Webapp tunables](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
 Specifically the above sets the `allowInsecureTokens` tunable to allow the Bearer token to be passed over plaintext HTTP which is the common scenario where the indexer runs on the same machine and thus the localhost communication is safe using HTTP. For any other scenario, remove the tunable. See the [the general security guidance](https://github.com/oracle/opengrok/wiki/Security).
 
