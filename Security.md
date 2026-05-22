@@ -4,7 +4,7 @@ The web application has to have writable access to the data as it employs RESTfu
 
 # Securing a deployment
 
-For security conscious setup, it is desirable to enable HTTPS handling in the application server. However, the indexer needs to be able to send RESTful API requests to the web application during indexing. These requests need to pass either through `localhost` or have the appropriate authentication Bearer tokens set in the HTTP headers (see https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables). This means that the application server has to be setup to allow plain HTTP communication on certain port (say 8080) and expose the port to `localhost`.
+For security conscious setup, it is desirable to enable HTTPS handling in the application server. The indexer needs to be able to send RESTful API requests to the web application during indexing. These requests generally need to have the appropriate authentication Bearer token set in the HTTP headers (see https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
 
 Also see https://github.com/oracle/opengrok/wiki/Authorization
 
