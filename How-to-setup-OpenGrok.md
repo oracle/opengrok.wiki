@@ -166,7 +166,31 @@ After application server unpacks the War file, it will search for the `WEB-INF/w
 ...
 ```
 
-This is where the web application will read the configuration from. The default value is `/opengrok/etc/configuration.xml` (notice that in the above example non-default path was used). This configuration file is created by the indexer when using the `-W` option and the web application reads the file on startup - this is a way how to make the configuration persistent.
+This is where the web application will read the configuration from. The default value is `/var/opengrok/etc/configuration.xml` (notice that in the above example non-default path was used). 
+
+This configuration file is created by the indexer when using the `-W` option and the web application reads the file on startup - this is a way how to make the configuration persistent.
+
+That said, the webapp only allows most of the API requests with a authentication Bearer token so prepare for that and put the following into the `configuration.xml` file to bootstrap this process, so that the webapp can allow the requests from the indexer when run for the first time:
+
+```xml
+<java version="11.0.8" class="java.beans.XMLDecoder">
+    <object class="org.opengrok.indexer.configuration.Configuration">
+        <void property="allowInsecureTokens">
+            <boolean>true</boolean>
+        </void>
+        <void property="authenticationTokens">
+            <void method="add">
+                <string>INSERT_TOKEN_HERE</string>
+            </void>
+        </void>
+    </object>
+</java>
+```
+
+Store the value of the token to the `/opengrok/etc/indexer-token` file. It will be needed by the indexer in order to make API requests to the webapp.
+
+These attributes are [Webapp tunables](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
+Specifically the above sets the `allowInsecureTokens` tunable to allow the Bearer token to be passed over plaintext HTTP which is the common scenario where the indexer runs on the same machine and thus the localhost communication is safe using HTTP. For any other scenario, remove the tunable. See the [the general security guidance](https://github.com/oracle/opengrok/wiki/Security).
 
 If you happen to be using the Python tools distributed with OpenGrok, you can use the `opengrok-deploy` script to perform the copying of the War file while optionally changing the `CONFIGURATION` value if the configuration file is stored in non-default location. In this case it is (the default is `/var/opengrok/etc/configuration.xml`), so we can run it like so:
 ```
@@ -205,7 +229,9 @@ java \
     -jar /opengrok/dist/lib/opengrok.jar \
     -c /usr/local/bin/ctags \
     -s /opengrok/src -d /opengrok/data -H -P -S -G \
-    -W /opengrok/etc/configuration.xml -U http://localhost:8080/source
+    -U http://localhost:8080/source \
+    -R /opengrok/etc/configuration.xml \
+    -W /opengrok/etc/configuration.xml
 ```
 or using the `opengrok-indexer` wrapper like so:
 ```
@@ -214,10 +240,14 @@ opengrok-indexer \
     -a /opengrok/dist/lib/opengrok.jar -- \
     -c /usr/local/bin/ctags \
     -s /opengrok/src -d /opengrok/data -H -P -S -G \
-    -W /opengrok/etc/configuration.xml -U http://localhost:8080/source
+    -U http://localhost:8080/source \
+    -R /opengrok/etc/configuration.xml \
+    -W /opengrok/etc/configuration.xml
 ```
 
 Notice how the indexer arguments in both commands are the same. The `opengrok-indexer` script will merely find the Java executable and run it.
+
+The `-R` is to read the configuration first from a file created in the step of deploying the webapp. This is important so that the Bearer token stored in there can be used by the API calls made by the indexer.
 
 At the end of the indexing the indexer automatically attempts to upload newly generated configuration to the web application. Until this is done, the web application will display the old state. The indexer needs to know where to upload the configuration to - this is what the `-U` option is there for. The URI supplied by this option needs to match the location where the web application was deployed to, e.g. for War file called `source.war` the URI will be `http://localhost:PORT_NUMBER/source`.
 
