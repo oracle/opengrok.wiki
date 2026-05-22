@@ -6,7 +6,8 @@ Note, that you need to create the index no matter what is your use case. Without
 You need the following:
 
 - Java 21 or later
-- OpenGrok '''binaries''' from https://github.com/OpenGrok/OpenGrok/releases (.tar.gz file with binaries, not the source code tarball !)
+- OpenGrok '''binaries''' from https://github.com/OpenGrok/OpenGrok/releases
+  - the `.tar.gz` file with binaries, not the source code tarball !
 - https://github.com/universal-ctags for analysis
   - avoid Exuberant ctags, they are not maintained anymore and OpenGrok does not run with it
   - when on Linux distribution avoid using the ctags package from [snap](https://snapcraft.io/) since it employs security restrictions and fails during indexing
