@@ -1,6 +1,8 @@
 OpenGrok can be installed and used under different use cases. Advanced usage depends on your knowledge of running java applications and command line options.
 Note, that you need to create the index no matter what is your use case. Without indexes Opengrok will be simply useless.
 
+This guide is primarily meant for Unix like systems. For Windows it will be similar, modulo some of the commands/paths.
+
 # Requirements
 
 You need the following:
