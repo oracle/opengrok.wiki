@@ -1,6 +1,6 @@
 # Security model
 
-The web application has to have writable access to the data as certain RESTful APIs that need to be able modify the data such as configuration, index data etc. It does not have to have writable access to the source data, though.
+The web application has to have writable access to the data as certain [RESTful APIs](https://github.com/oracle/opengrok/wiki/Web-services-(RESTful-API)) that need to be able modify the data such as configuration, index data etc. It does not have to have writable access to the source data, though.
 
 # Securing a deployment
 
