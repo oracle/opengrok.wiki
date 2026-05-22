@@ -17,7 +17,8 @@ You need the following:
 - A servlet container like [Tomcat](http://tomcat.apache.org)
   - if the server is Tomcat, then 10.x is required
   - should be using at the same version of Java as specified above or later
-- If history is needed, appropriate SCM binaries must be present on the system (e.g. [Subversion](http://subversion.tigris.org) or [Mercurial](http://www.selenic.com/mercurial/wiki/index.cgi) or SCCS or ... )
+- If history is needed, appropriate SCM binaries must be present on the system
+  - e.g. [Subversion](http://subversion.tigris.org) or [Mercurial](http://www.selenic.com/mercurial/wiki/index.cgi) or SCCS or ...
   - in some cases also local CVS/Subversion repository is necessary
   - Git version 2.6 or higher for Git repositories (see PR [#1314](https://github.com/oracle/opengrok/pull/1314) for more info)
 - a recent browser for clients
