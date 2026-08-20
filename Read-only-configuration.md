@@ -56,6 +56,8 @@ Therefore we substitute the persistent storage with another configuration file `
 
 **This is the ONLY way how to make a persistent configuration changes in your OpenGrok instance for options that are not customizable as an indexer parameter!**
 
+Note that since the read-only configuration file may contain sensitive information such as API authorization tokens, its permissions and ownership should match the credentials of the application server process (running as a distinct user) so that it is not available to other principals.
+
 ## List of most common configuration options
 
 see
