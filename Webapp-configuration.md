@@ -190,8 +190,9 @@ These can be set in https://github.com/OpenGrok/OpenGrok/wiki/Read-only-configur
 
 Tunable | Type | Meaning
 --------|------|---------------
+`allowedOrigins` | `Set<String>` | set of allowed origins (e.g. `https://example.com`) for CORS headers
 `navigateWindowEnabled` | `boolean` | display navigate window automatically when browsing xrefs, can be overridden on project level (see https://github.com/oracle/opengrok/wiki/Per-project-configuration)
-`userPage` | `String` | URL used to display links to user info in the Author column in the History view, e.g. `http://www.myserver.org/viewProfile.jspa?username="` . Can be also controlled with indexer `--userPage` option.
+`userPage` | `String` | URL used to display links to user info in the Author column in the History view, e.g. `http://www.example.com/viewProfile.jspa?username="` . Can be also controlled with indexer `--userPage` option.
 `userPageSuffix` | `String` | Suffix for the `userPage` URL. Can be also controlled with indexer `--userPageSuffix` option.
 `bugPage` | `String` | URL used to display links to bugs detected with `bugPattern` in the Comments column in History view. This is also configurable on per project level.
 `bugPattern` | `String` | regular expression pattern to detect bug number that will be appended to `bugPage`. This is also configurable on per project level. Has to contain one [group](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html#cg). The match of the first group will be used for the link.
