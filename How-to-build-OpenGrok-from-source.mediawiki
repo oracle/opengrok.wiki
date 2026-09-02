@@ -6,7 +6,7 @@ The easiest way to build (or modify) {OpenGrok is by using any modern IDE, but y
 
 You need the following:
 
-* [http://java.sun.com/javase/downloads/index.jsp JDK] 11 or higher
+* [http://java.sun.com/javase/downloads/index.jsp JDK] 21 or higher
 * The source code is located in a [http://git-scm.com/ git] repository
 * First build has to happen with mvn which downloads all dependencies
 
