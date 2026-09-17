@@ -7,7 +7,7 @@ This guide is primarily meant for Unix like systems. For Windows it will be simi
 
 You need the following:
 
-- Java 21 or later
+- Java 21 through 25
 - OpenGrok '''binaries''' from https://github.com/OpenGrok/OpenGrok/releases
   - the `.tar.gz` file with binaries, not the source code tarball !
 - https://github.com/universal-ctags for analysis
