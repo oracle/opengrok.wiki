@@ -187,6 +187,8 @@ The webapp only allows most of the API requests with a authentication Bearer tok
 </java>
 ```
 
+The `allowInsecureTokens` property is set to true because the communication between the indexer and the webapp will go through localhost only (note the argument to the `-U` indexer option below), hence the use of plaintext HTTP can be allowed. If the indexer is running on different machine/VM then you should revisit this setting.
+
 Then copy `/opengrok/etc/configuration.xml` to `/opengrok/etc/read-only.xml` file. The latter will be used by the indexer as [Read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration).
 
 These attributes are [Webapp tunables](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
