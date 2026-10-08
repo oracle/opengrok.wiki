@@ -49,11 +49,13 @@ You can configure:
 
 ## Security considerations
 
+In any kind of authentication/authorization scheme the traffic has to be protected w.r.t. confidentiality and integrity, e.g. by using HTTPS.
+
 Besides the [security considerations in the basic setup](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#security-considerations) the authorization setup requires further actions:
 
 Make sure to set permissions/ownership of the plugin directory so that it prevents a rogue actor from injecting arbitrary plugins, i.e. from being able to evade the authorization decisions made by the authorization framework.
 
-Similarly, any plugin configuration, e.g. whitelists or LDAP filters, has to be protected from access of unwanted actors.
+Similarly, any plugin configuration, e.g. whitelists or LDAP filters, has to be protected from access/modification by unwanted actors.
 
 ## A stack of plugins
 
