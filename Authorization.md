@@ -51,7 +51,7 @@ You can configure:
 
 Besides the [security considerations in the basic setup](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#security-considerations) the authorization setup requires further actions:
 
-Make sure to set permissions/ownership of the plugin directory so that it is e.g. not group/world writable to prevent a rogue actor from injecting arbitrary plugins.
+Make sure to set permissions/ownership of the plugin directory so that it prevents a rogue actor from injecting arbitrary plugins, thereby from being able to evade the authorization decisions made by the authorization framework.
 
 ## A stack of plugins
 
