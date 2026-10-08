@@ -178,6 +178,9 @@ The webapp only allows most of the API requests with a authentication Bearer tok
         <void property="allowInsecureTokens">
             <boolean>true</boolean>
         </void>
+        <void property="indexerAuthenticationToken">
+            <string>INSERT_TOKEN_HERE</string>
+        </void>
         <void property="authenticationTokens">
             <void method="add">
                 <string>INSERT_TOKEN_HERE</string>
@@ -187,10 +190,10 @@ The webapp only allows most of the API requests with a authentication Bearer tok
 </java>
 ```
 
-Then copy `/opengrok/etc/configuration.xml` to `/opengrok/etc/read-only.xml` file. The latter will be used by the indexer as [Read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration).
-
 These attributes are [Webapp tunables](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
 Specifically the above sets the `allowInsecureTokens` tunable to allow the Bearer token to be passed over plaintext HTTP which is the common scenario where the indexer runs on the same machine and thus the localhost communication is safe using HTTP (note the argument to the `-U` indexer option below). For any other scenario, remove the tunable - its value is `false` by default.
+
+Copy `/opengrok/etc/configuration.xml` to `/opengrok/etc/read-only.xml`. The latter will be used by the indexer as [Read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration).
 
 If you happen to be using the Python tools distributed with OpenGrok, you can use the `opengrok-deploy` script to perform the copying of the War file while optionally changing the `CONFIGURATION` value if the configuration file is stored in non-default location. In this case it is (the default is `/var/opengrok/etc/configuration.xml`), so we can run it like so:
 ```
