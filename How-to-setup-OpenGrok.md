@@ -250,7 +250,7 @@ opengrok-indexer \
 
 Notice how the indexer arguments in both commands are the same. The `opengrok-indexer` script will merely find the Java executable and run it.
 
-The `-R` is to read the configuration first from a file which was created in the step of deploying the webapp. This is important so that the Bearer token stored in there can be used by the API calls made by the indexer. In such case make sure the permissions/ownership of the read-only configuration file is set so that the file is available only to the indexer. If you want to avoid the `-R` option, store the value of the token into a file and use the `--token` indexer option. This argument of this option allows for the value to be read from a file if prefixed with `@`. This way it avoids exposing the token value in process listing and such.
+The `-R` is to read the configuration first from a file which was created in the step of deploying the webapp. This is important so that the Bearer token stored in there can be used by the API calls made by the indexer. If you want to avoid the `-R` option, store the value of the token into a file and use the `--token` indexer option. This argument of this option allows for the value to be read from a file if prefixed with `@`. This way it avoids exposing the token value in process listing and such.
 
 At the end of the indexing the indexer automatically attempts to upload newly generated configuration to the web application. Until this is done, the web application will display the old state. The indexer needs to know where to upload the configuration to - this is what the `-U` option is there for. The URI supplied by this option needs to match the location where the web application was deployed to, e.g. for War file called `source.war` the URI will be `http://localhost:PORT_NUMBER/source`.
 
@@ -287,3 +287,9 @@ Ideally, the time window between the data being changed on disk and reindex done
 For syncing repository data see https://github.com/oracle/opengrok/wiki/Repository-synchronization
 
 Also see https://github.com/oracle/opengrok/wiki/Indexing-lifecycle
+
+# Security considerations
+
+The API token stored in the read-only configuration file or in a file passed to the `--token` indexer option allows anyone to reconfigure the running webapp instance. Therefore make sure the permissions/ownership of the read-only configuration file is set so that the file is available only to the indexer and the webapp.
+
+For security conscious setup, it is desirable to enable HTTPS handling in the application server. The indexer needs to be able to send RESTful API requests to the web application during indexing. These requests generally need to have the appropriate authentication Bearer token set in the HTTP headers (see https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
