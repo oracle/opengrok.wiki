@@ -298,10 +298,11 @@ Similarly, the read/write access to the configuration files and source/data root
 
 For security conscious setup, it is desirable to enable HTTPS handling in the application server. The indexer needs to be able to send RESTful API requests to the web application during indexing. These requests generally need to have the appropriate authentication Bearer token set in the HTTP headers (see https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables). If the HTTPS sessions are terminated e.g. on a reverse proxy server running on the same machine as the webapp, while the traffic between the reverse proxy and the webapp is passed in clear text, then the webapp port has to be disallowed to access from the outside. This is especially true for [authorization](https://github.com/oracle/opengrok/wiki/Authorization) setup, so that authentication headers cannot be faked from the outside.
 
-For example, let's say Apache HTTPd server is the HTTPS termination endpoint, i.e. it receives HTTPS connections and then passes the traffic in clear text to local Tomcat server running on port 8080. The Tomcat application server either has to be configured to disallow traffic to port 8080 from outside the machine or port restriction is can be done via firewall on the same machine.
+For example, let's say Apache HTTPd server is the HTTPS termination endpoint and the webapp runs on the same machine in Tomcat application server. Apache HTTPd receives HTTPS connections and then passes the traffic in clear text to local Tomcat server running on port 8080. When Tomcat responds back to the Apache reverse proxy, the proxy passes the response back to the client in HTTPS. To the Tomcat server, and therefore OpenGrok, all the connections appear as if coming from localhost. The Tomcat application server either has to be configured to disallow traffic to port 8080 from outside the machine or port restriction can be done via firewall (on the same machine).
 
 For example the [PF](https://en.wikipedia.org/wiki/PF_%28firewall%29) firewall rules enforcing the restriction can look like this:
 ```
 block in log quick inet proto tcp from any to !127.0.0.1 port = 8080
 block in log quick inet6 proto tcp from any to !::1 port = 8080
 ```
+This will disallow traffic to port 8080 from the outside.
