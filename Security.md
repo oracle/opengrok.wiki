@@ -6,7 +6,7 @@ The [API](https://github.com/oracle/opengrok/wiki/Web-services-(RESTful-API)) to
 
 # Securing a deployment
 
-See the Security considerations sections in the following pages:
+See the 'Security considerations' sections in the following pages:
   - https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok
   - https://github.com/oracle/opengrok/wiki/Authorization
 
