@@ -175,12 +175,15 @@ The webapp only allows most of the API requests with a authentication Bearer tok
 ```xml
 <java version="11.0.8" class="java.beans.XMLDecoder">
     <object class="org.opengrok.indexer.configuration.Configuration">
+        <!-- NOTE. Assumes indexer will communicate with the webapp through localhost only. -->
         <void property="allowInsecureTokens">
             <boolean>true</boolean>
         </void>
+
         <void property="indexerAuthenticationToken">
             <string>INSERT_TOKEN_HERE</string>
         </void>
+
         <void property="authenticationTokens">
             <void method="add">
                 <string>INSERT_TOKEN_HERE</string>
