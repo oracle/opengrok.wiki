@@ -194,7 +194,7 @@ The webapp only allows most of the API requests with a authentication Bearer tok
 ```
 
 These attributes are [Webapp tunables](https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
-Specifically the above sets the `allowInsecureTokens` tunable to allow the Bearer token to be passed over plaintext HTTP which is the common scenario where the indexer runs on the same machine and thus the localhost communication is safe using HTTP (note the argument to the `-U` indexer option below). For any other scenario, remove the tunable - its value is `false` by default.
+Specifically the above sets the `allowInsecureTokens` tunable to allow the Bearer token to be passed over plaintext HTTP which is the common scenario where the indexer runs on the same machine and thus the localhost communication is safe using HTTP (note the argument to the `-U` indexer option below). For any other scenario, remove the tunable from the configuration (its value is `false` by default) and make sure to use HTTPS for indexer-webapp communication.
 
 Copy `/opengrok/etc/configuration.xml` to `/opengrok/etc/read-only.xml`. The latter will be used by the indexer as [Read-only configuration](https://github.com/oracle/opengrok/wiki/Read-only-configuration).
 
