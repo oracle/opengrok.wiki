@@ -53,6 +53,8 @@ Besides the [security considerations in the basic setup](https://github.com/orac
 
 Make sure to set permissions/ownership of the plugin directory so that it prevents a rogue actor from injecting arbitrary plugins, i.e. from being able to evade the authorization decisions made by the authorization framework.
 
+Similarly, any plugin configuration, e.g. whitelists or LDAP filters, has to be protected from access of unwanted actors.
+
 ## A stack of plugins
 
 The plugins form a linear structure of a list (called stack). The order of invocation of the plugins methods `isAllowed` is determined by their position in the stack. Moreover you can configure a different flag for each of your plugins which is respected when performing the authorization.
