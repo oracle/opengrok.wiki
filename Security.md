@@ -2,6 +2,8 @@
 
 The web application has to have writable access to the data as certain [RESTful APIs](https://github.com/oracle/opengrok/wiki/Web-services-(RESTful-API)) that need to be able modify the data such as configuration, index data etc. It does not have to have writable access to the source data, though.
 
+The [API](https://github.com/oracle/opengrok/wiki/Web-services-(RESTful-API)) token used for indexer-webapp communication is also used to configure webapp settings. There is no notion of administrative access besides the discretionary access controls enforced by the operating system, i.e. if anyone is able to read a file which contains the token, he will be able to reconfigure the webapp.
+
 # Securing a deployment
 
 See the Security considerations sections in the following pages:
