@@ -292,4 +292,14 @@ Also see https://github.com/oracle/opengrok/wiki/Indexing-lifecycle
 
 The API token stored in the read-only configuration file or in a file passed to the `--token` indexer option allows anyone to reconfigure the running webapp instance. Therefore make sure the permissions/ownership of the read-only configuration file is set so that the file is available only to the indexer and the webapp.
 
-For security conscious setup, it is desirable to enable HTTPS handling in the application server. The indexer needs to be able to send RESTful API requests to the web application during indexing. These requests generally need to have the appropriate authentication Bearer token set in the HTTP headers (see https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables).
+## HTTPS
+
+For security conscious setup, it is desirable to enable HTTPS handling in the application server. The indexer needs to be able to send RESTful API requests to the web application during indexing. These requests generally need to have the appropriate authentication Bearer token set in the HTTP headers (see https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables). If the HTTPS sessions are terminated e.g. on a reverse proxy server running on the same machine as the webapp, while the traffic between the reverse proxy and the webapp is passed in clear text, then the webapp port has to be disallowed to access from the outside. This is especially true for [authorization](https://github.com/oracle/opengrok/wiki/Authorization) setup, so that authentication headers cannot be faked from the outside.
+
+For example, let's say Apache HTTPd server is the HTTPS termination endpoint, i.e. it receives HTTPS connections and then passes the traffic in clear text to local Tomcat server running on port 8080. The Tomcat application server either has to be configured to disallow traffic to port 8080 from outside the machine or port restriction is can be done via firewall on the same machine.
+
+For example the [PF](https://en.wikipedia.org/wiki/PF_%28firewall%29) firewall rules enforcing the restriction can look like this:
+```
+block in log quick inet proto tcp from any to !127.0.0.1 port = 8080
+block in log quick inet6 proto tcp from any to !::1 port = 8080
+```
