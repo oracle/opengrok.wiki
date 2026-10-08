@@ -27,8 +27,6 @@ You can configure:
 
    OpenGrok authorization framework expects plugin files (in the form of `.class` files or `.jar` archives) in that directory, loads those files as plugins and then uses them to perform the authorization for each request.
 
-   Make sure to set permissions/ownership of the plugin directory so that it is e.g. not group/world writable to prevent a rogue actor from injecting arbitrary plugins.
-
 1. Plugin watchdog service
 
    Similar for the watchdog service there is a dedicated option in the configuration which you can set as described above. The name of it is `authorizationWatchdogEnabled` and the value is a `boolean` type. 
@@ -48,6 +46,12 @@ You can configure:
 1. Authorization stack
 
    Discussed below.
+
+## Security considerations
+
+Besides the [security considerations in the basic setup](https://github.com/oracle/opengrok/wiki/How-to-setup-OpenGrok#security-considerations) the authorization setup requires further actions:
+
+Make sure to set permissions/ownership of the plugin directory so that it is e.g. not group/world writable to prevent a rogue actor from injecting arbitrary plugins.
 
 ## A stack of plugins
 
